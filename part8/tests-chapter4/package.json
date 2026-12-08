@@ -1,0 +1,22 @@
+{
+  "name": "library-backend-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "mongodb-memory-server": "^10.4.0"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
