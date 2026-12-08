@@ -1,0 +1,26 @@
+{
+  "name": "phonebook-backend",
+  "version": "0.0.1",
+  "description": "Phonebook backend for Full Stack Open part 3",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "build:ui": "cd frontend && npm install --include=dev && npm run build && rm -rf ../dist && cp -r dist ../",
+    "lint": "eslint ."
+  },
+  "author": "crick137",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.11.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@stylistic/eslint-plugin": "^4.2.0",
+    "eslint": "^9.22.0"
+  }
+}
