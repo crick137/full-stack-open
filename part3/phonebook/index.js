@@ -17,18 +17,18 @@ morgan.token('body', (req) => {
 })
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
 
-app.get('/info', (request, response) => {
+app.get('/info', (request, response, next) => {
   Person.countDocuments({}).then((count) => {
     response.send(
       `<p>Phonebook has info for ${count} people</p><p>${new Date()}</p>`
     )
-  })
+  }).catch((error) => next(error))
 })
 
-app.get('/api/persons', (request, response) => {
+app.get('/api/persons', (request, response, next) => {
   Person.find({}).then((persons) => {
     response.json(persons)
-  })
+  }).catch((error) => next(error))
 })
 
 app.get('/api/persons/:id', (request, response, next) => {
