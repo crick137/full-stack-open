@@ -1,8 +1,8 @@
-const globals = require('globals')
-const js = require('@eslint/js')
-const stylistic = require('@stylistic/eslint-plugin-js')
+import globals from 'globals'
+import js from '@eslint/js'
+import stylistic from '@stylistic/eslint-plugin-js'
 
-module.exports = [
+export default [
   js.configs.recommended,
   {
     ignores: ['node_modules/**'],
@@ -27,6 +27,7 @@ module.exports = [
       'object-curly-spacing': ['error', 'always'],
       'arrow-spacing': ['error', { before: true, after: true }],
       'no-console': 'off',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
   {
