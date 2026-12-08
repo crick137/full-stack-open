@@ -10,9 +10,10 @@ describe('BlogForm component', () => {
 
     render(<BlogForm createBlog={createBlog} />)
 
-    await user.type(screen.getByLabel('title'), 'A new blog title')
-    await user.type(screen.getByLabel('author'), 'A new author')
-    await user.type(screen.getByLabel('url'), 'http://example.com/new-blog')
+    await user.type(screen.getByRole('textbox', { name: 'title' }), 'A new blog title')
+    await user.type(screen.getByRole('textbox', { name: 'author' }), 'A new author')
+    await user.type(screen.getByRole('textbox', { name: 'url' }), 'http://example.com/new-blog')
+
     await user.click(screen.getByRole('button', { name: 'create' }))
 
     expect(createBlog.mock.calls).toHaveLength(1)
