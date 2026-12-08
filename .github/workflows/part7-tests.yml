@@ -1,0 +1,77 @@
+name: part7 tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'part7/**'
+      - '.github/workflows/part7-tests.yml'
+
+jobs:
+  routed-anecdotes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        working-directory: part7/routed-anecdotes
+        run: npm ci
+      - name: Lint
+        working-directory: part7/routed-anecdotes
+        run: npm run lint
+      - name: Build
+        working-directory: part7/routed-anecdotes
+        run: npm run build
+
+  bloglist-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        working-directory: part7/bloglist/client
+        run: npm ci
+      - name: Lint
+        working-directory: part7/bloglist/client
+        run: npm run lint
+      - name: Run unit tests
+        working-directory: part7/bloglist/client
+        run: npm test -- --run
+      - name: Check formatting
+        working-directory: part7/bloglist/client
+        run: npm run format:check
+      - name: Build
+        working-directory: part7/bloglist/client
+        run: npm run build
+
+  bloglist-server:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      NODE_ENV: test
+      PORT: 3001
+      SECRET: ci-test-secret
+      TEST_MONGODB_URI: mongodb://localhost:27017/bloglist-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        working-directory: part7/bloglist/server
+        run: npm ci
+      - name: Lint
+        working-directory: part7/bloglist/server
+        run: npm run lint
+      - name: Run tests
+        working-directory: part7/bloglist/server
+        run: npm test

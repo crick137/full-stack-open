@@ -1,0 +1,14 @@
+{
+  "name": "bloglist",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Full Stack Open part 7 bloglist: React frontend and Express backend in the same repository",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "build": "npm run build --prefix client && rm -rf server/dist && cp -r client/dist server/dist",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

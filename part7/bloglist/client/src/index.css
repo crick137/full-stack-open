@@ -1,0 +1,118 @@
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  margin: 0;
+  background-color: #f7f7f5;
+  color: #222;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  color: #1a1a1a;
+}
+
+a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  color: red;
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.success {
+  color: green;
+  background: lightgrey;
+  font-size: 20px;
+  border-style: solid;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+/* Blog list */
+.blog-list .blog {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  background-color: #fff;
+}
+
+.blog-list .blog:hover {
+  border-color: #1976d2;
+}
+
+/* Blog detail */
+.blog {
+  padding: 10px 0;
+}
+
+/* Comments */
+.comments {
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.comments ul {
+  padding-left: 20px;
+}
+
+.comments li {
+  margin-bottom: 4px;
+}
+
+.comments form {
+  margin-top: 10px;
+}
+
+/* Users table */
+.users-table {
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.users-table th,
+.users-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.users-table th {
+  background-color: #efefef;
+}
+
+/* Error boundary and not found */
+.error-boundary,
+.not-found {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid #d32f2f;
+  border-radius: 6px;
+  background-color: #fdecea;
+}
+
+.not-found {
+  border-color: #999;
+  background-color: #f5f5f5;
+}

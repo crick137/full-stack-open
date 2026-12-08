@@ -1,0 +1,44 @@
+name: part7 routed anecdotes tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'part7/routed-anecdotes/**'
+      - 'part7/routed-anecdotes-tests/**'
+      - '.github/workflows/part7-routed-anecdotes-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install app dependencies
+        working-directory: part7/routed-anecdotes
+        run: npm ci
+
+      - name: Install test dependencies
+        working-directory: part7/routed-anecdotes-tests
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: part7/routed-anecdotes-tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        working-directory: part7/routed-anecdotes-tests
+        run: npx playwright test
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: part7/routed-anecdotes-tests/playwright-report/
+          retention-days: 14
