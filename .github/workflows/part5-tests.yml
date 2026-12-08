@@ -1,0 +1,25 @@
+name: Part 5 tests
+
+on:
+  push:
+    paths:
+      - 'part5/**'
+  pull_request:
+    paths:
+      - 'part5/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
