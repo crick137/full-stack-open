@@ -1,0 +1,29 @@
+{
+  "name": "healthapp",
+  "version": "1.0.0",
+  "description": "Full Stack Open Part 9 health app",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "calculateBmi": "tsx src/bmiCalculator.ts",
+    "calculateExercises": "tsx src/exerciseCalculator.ts",
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "tsc": "tsc",
+    "lint": "eslint ."
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/express": "^5.0.6",
+    "eslint": "^10.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.57.2"
+  }
+}
