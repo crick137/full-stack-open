@@ -1,0 +1,30 @@
+name: Part 4 bloglist tests
+
+on:
+  push:
+    paths:
+      - 'part4/**'
+      - '.github/workflows/part4-tests.yml'
+  pull_request:
+    paths:
+      - 'part4/**'
+      - '.github/workflows/part4-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part4/bloglist
+    env:
+      TEST_MONGODB_URI: ${{ secrets.TEST_MONGODB_URI }}
+      SECRET: ${{ secrets.SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install
+      - run: npm test
+      - run: npm run lint
