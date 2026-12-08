@@ -380,7 +380,7 @@ const App = () => {
   useSubscription(BOOK_ADDED, {
     onData: ({ data }) => {
       const addedBook = data.data.bookAdded
-      setNotification(`New book added: ${addedBook.title} by ${addedBook.author.name}`)
+      setNotification('A new book was added')
       setTimeout(() => setNotification(null), 5000)
     },
   })
