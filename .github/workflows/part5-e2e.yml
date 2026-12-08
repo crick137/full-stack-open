@@ -1,0 +1,66 @@
+name: Part 5 E2E tests
+
+on:
+  push:
+    paths:
+      - 'part5/**'
+      - 'part4/bloglist/**'
+  pull_request:
+    paths:
+      - 'part5/**'
+      - 'part4/bloglist/**'
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      NODE_ENV: test
+      TEST_MONGODB_URI: mongodb://localhost:27017/bloglist-e2e-test
+      SECRET: test-secret
+      PORT: '3003'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install backend dependencies
+        run: npm install
+        working-directory: part4/bloglist
+      - name: Install frontend dependencies
+        run: npm install
+        working-directory: part5
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: part5
+      - name: Start backend
+        run: nohup node index.js > /tmp/backend.log 2>&1 &
+        working-directory: part4/bloglist
+      - name: Start frontend
+        run: nohup npm run dev -- --port 5173 --strictPort > /tmp/frontend.log 2>&1 &
+        working-directory: part5
+      - name: Wait for servers
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:3003/api/blogs > /dev/null && curl -fs http://localhost:5173/ > /dev/null; then
+              echo "servers are up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "servers did not start in time"
+          cat /tmp/backend.log
+          cat /tmp/frontend.log
+          exit 1
+      - name: Run Playwright tests
+        run: npx playwright test
+        working-directory: part5
+        env:
+          CI: 'true'
+      - name: Show server logs on failure
+        if: failure()
+        run: cat /tmp/backend.log; cat /tmp/frontend.log
