@@ -1,4 +1,4 @@
-name: part7 bloglist tests
+name: part7 bloglist pipeline
 
 on:
   push:
@@ -10,48 +10,103 @@ on:
       - '.github/workflows/part7-bloglist-tests.yml'
 
 jobs:
-  test:
+  server-lint:
     runs-on: ubuntu-latest
-
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install server dependencies
+        working-directory: part7/bloglist/server
+        run: npm ci
+      - name: Lint server
+        working-directory: part7/bloglist/server
+        run: npm run lint
+  server-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install server dependencies
+        working-directory: part7/bloglist/server
+        run: npm ci
+      - name: Test server
+        working-directory: part7/bloglist/server
+        run: npm test
+  client-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install client dependencies
+        working-directory: part7/bloglist/client
+        run: npm ci
+      - name: Lint client
+        working-directory: part7/bloglist/client
+        run: npm run lint
+  client-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install client dependencies
+        working-directory: part7/bloglist/client
+        run: npm ci
+      - name: Test client
+        working-directory: part7/bloglist/client
+        run: npm test
+  client-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install client dependencies
+        working-directory: part7/bloglist/client
+        run: npm ci
+      - name: Build client
+        working-directory: part7/bloglist/client
+        run: npm run build
+  e2e:
+    runs-on: ubuntu-latest
     services:
       mongodb:
         image: mongo:7
         ports:
           - 27017:27017
-
     env:
       NODE_ENV: test
       PORT: 3001
       SECRET: ci-test-secret
       TEST_MONGODB_URI: mongodb://localhost:27017/bloglist-test
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-
       - name: Install server dependencies
         working-directory: part7/bloglist/server
         run: npm ci
-
       - name: Install client dependencies
         working-directory: part7/bloglist/client
         run: npm ci
-
       - name: Install test dependencies
         working-directory: part7/bloglist-tests
         run: npm ci
-
       - name: Install Playwright browsers
         working-directory: part7/bloglist-tests
         run: npx playwright install --with-deps chromium
-
       - name: Run Playwright tests
         working-directory: part7/bloglist-tests
         run: npx playwright test
-
       - name: Upload Playwright report
         if: always()
         uses: actions/upload-artifact@v4
