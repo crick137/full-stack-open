@@ -1,0 +1,53 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 308B done
+#1 DONE 0.0s
+
+#2 [auth] library/golang:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 1.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 111B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 825B done
+#6 DONE 0.0s
+
+#7 [build 2/6] WORKDIR /usr/src/app
+#7 CACHED
+
+#8 [build 3/6] COPY go.mod go.sum ./
+#8 CACHED
+
+#9 [build 4/6] RUN go mod download
+#9 CACHED
+
+#10 [build 5/6] COPY . .
+#10 CACHED
+
+#11 [build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /server .
+#11 DONE 43.7s
+
+#12 [stage-1 1/1] COPY --from=build /server /server
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.4s done
+#13 exporting manifest sha256:659973c6b4dc099793ffd1aaee47f5e6a7562c470b7b8b9afcd3673a5778d782
+#13 exporting manifest sha256:659973c6b4dc099793ffd1aaee47f5e6a7562c470b7b8b9afcd3673a5778d782 0.0s done
+#13 exporting config sha256:c2a432637ed10ba3776f0e1758d0363beceaa9a3999f8515d7abad8e26f5a701 0.0s done
+#13 exporting attestation manifest sha256:062fedd5c182a35274f3922ac5b2185ca93d81ae8b82ce0f00b212f99d5224ab 0.0s done
+#13 exporting manifest list sha256:69c9389cbb35f1920b55459167408a55f8334d1293f070fe0e36bb992d9e8735 0.0s done
+#13 naming to docker.io/library/example-backend:latest done
+#13 unpacking to docker.io/library/example-backend:latest 0.1s done
+#13 DONE 0.6s

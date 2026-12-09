@@ -1,0 +1,5 @@
+calculator calculator Up 11 seconds
+load-balancer load-balancer Up 12 seconds
+scaling-exercise-compute-1 compute Up 10 seconds
+scaling-exercise-compute-2 compute Up 11 seconds
+scaling-exercise-compute-3 compute Up 11 seconds

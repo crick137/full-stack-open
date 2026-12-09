@@ -1,0 +1,3 @@
+{"messages":[{"id":1,"body":"pong"},{"id":2,"body":"persistence test 2026-12-09"},{"id":3,"body":"pong"}]}
+--- 2026-12-09 trust-auth retest ---
+POST /api/messages body trust-auth retest 2026-12-09 -> id 2 created; compose down + up; /api/messages still contains id 2; persistence confirmed under trust auth.

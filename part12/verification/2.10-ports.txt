@@ -1,0 +1,5 @@
+example-app-nginx-1 0.0.0.0:80->80/tcp, [::]:80->80/tcp
+example-app-frontend-1 80/tcp, 5000/tcp
+example-app-backend-1 8080/tcp
+example-app-postgres-1 5432/tcp
+example-app-redis-1 6379/tcp

@@ -1,0 +1,118 @@
+ Image exercise-21-backend Building 
+ Image exercise-21-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.14kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile.simple
+#2 transferring dockerfile: 145B done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile.serve
+#3 transferring dockerfile: 333B done
+#3 DONE 0.0s
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [frontend internal] load metadata for docker.io/library/node:16
+#5 ...
+
+#6 [backend internal] load metadata for docker.io/library/golang:1.16
+#6 DONE 1.0s
+
+#7 [backend internal] load .dockerignore
+#7 transferring context: 111B done
+#7 DONE 0.0s
+
+#8 [backend 1/4] FROM docker.io/library/golang:1.16@sha256:5f6a4662de3efc6d6bb812d02e9de3d8698eea16b8eb7281f03e6f3e8383018e
+#8 resolve docker.io/library/golang:1.16@sha256:5f6a4662de3efc6d6bb812d02e9de3d8698eea16b8eb7281f03e6f3e8383018e 0.0s done
+#8 DONE 0.0s
+
+#9 [backend internal] load build context
+#9 transferring context: 825B done
+#9 DONE 0.0s
+
+#10 [backend 2/4] WORKDIR /usr/src/app
+#10 CACHED
+
+#11 [backend 3/4] COPY . .
+#11 CACHED
+
+#12 [backend 4/4] RUN go build -o server .
+#12 CACHED
+
+#13 [backend] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:067ec34b5400188f4b25d6a20c395d17f2f6ac7f1b25f086f98c7cd3ab6a7cbd 0.0s done
+#13 exporting config sha256:8f8574e5ef22430f08c888326674c432912250417e744f1e293cb3e115e3640d 0.0s done
+#13 exporting attestation manifest sha256:298aff7d2b3537c58eb8c6fbad027eb28897b4942967945581d073882ecb7f4a
+#13 exporting attestation manifest sha256:298aff7d2b3537c58eb8c6fbad027eb28897b4942967945581d073882ecb7f4a 0.0s done
+#13 exporting manifest list sha256:44a858a364bc521185c12aeedcd3faba9e0df96823928b08792116847c04be7a 0.0s done
+#13 naming to docker.io/library/exercise-21-backend:latest done
+#13 unpacking to docker.io/library/exercise-21-backend:latest done
+#13 DONE 0.1s
+
+#14 [backend] resolving provenance for metadata file
+#14 DONE 0.0s
+
+#5 [frontend internal] load metadata for docker.io/library/node:16
+#5 DONE 1.3s
+
+#15 [frontend internal] load .dockerignore
+#15 transferring context: 87B done
+#15 DONE 0.0s
+
+#16 [frontend 1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#16 resolve docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b 0.0s done
+#16 DONE 0.0s
+
+#17 [frontend internal] load build context
+#17 transferring context: 1.63kB done
+#17 DONE 0.0s
+
+#18 [frontend 5/7] COPY . .
+#18 CACHED
+
+#19 [frontend 3/7] COPY package.json package-lock.json ./
+#19 CACHED
+
+#20 [frontend 6/7] RUN npm run build
+#20 CACHED
+
+#21 [frontend 2/7] WORKDIR /usr/src/app
+#21 CACHED
+
+#22 [frontend 4/7] RUN npm ci
+#22 CACHED
+
+#23 [frontend 7/7] RUN npm install -g serve
+#23 CACHED
+
+#24 [frontend] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:c496f4c477fec6b227b504a407db98d8bc6ee1a57ea979dca7808c49f8f2e8ef 0.0s done
+#24 exporting config sha256:8b30fce9155e622425f48b4b2ebe00c52fb1a0df463ff341affc28d830c27fb6 0.0s done
+#24 exporting attestation manifest sha256:46806f463cf65b23606ca7f4c62afcaf834f4794c4f5db5b3a7923756f205590 0.0s done
+#24 exporting manifest list sha256:c37b14333102a9ac081506688d2ba692bb574b7004fe18b2733ae78f3d8219e6
+#24 exporting manifest list sha256:c37b14333102a9ac081506688d2ba692bb574b7004fe18b2733ae78f3d8219e6 0.0s done
+#24 naming to docker.io/library/exercise-21-frontend:latest done
+#24 unpacking to docker.io/library/exercise-21-frontend:latest done
+#24 DONE 0.1s
+
+#25 [frontend] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image exercise-21-backend Built 
+ Image exercise-21-frontend Built 
+ Network exercise-21_default Creating 
+ Network exercise-21_default Creating 
+ Network exercise-21_default Created 
+ Network exercise-21_default Created 
+ Container exercise-21-frontend-1 Creating 
+ Container exercise-21-backend-1 Creating 
+ Container exercise-21-backend-1 Created 
+ Container exercise-21-frontend-1 Created 
+ Container exercise-21-backend-1 Starting 
+ Container exercise-21-frontend-1 Starting 
+ Container exercise-21-backend-1 Started 
+ Container exercise-21-frontend-1 Started 

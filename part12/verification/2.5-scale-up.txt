@@ -1,0 +1,137 @@
+ Image devopsdockeruh/scaling-exercise-compute Pulling 
+ Image load-balancer Pulling 
+ Image devopsdockeruh/scaling-exercise-calculator Pulling 
+ Image load-balancer pull access denied for load-balancer, repository does not exist or may require 'docker login' 
+ d85bba500c88 Pulling fs layer 0B
+ 93b3025fe103 Pulling fs layer 0B
+ 7264a8db6415 Pulling fs layer 0B
+ eee371b9ce3f Pulling fs layer 0B
+ d9059661ce70 Pulling fs layer 0B
+ 574083b23f5d Pulling fs layer 0B
+ 93b3025fe103 Already exists 0B
+ 7264a8db6415 Already exists 0B
+ eee371b9ce3f Already exists 0B
+ d9059661ce70 Already exists 0B
+ b7914c75f91e Pulling fs layer 0B
+ 7264a8db6415 Pulling fs layer 0B
+ eee371b9ce3f Pulling fs layer 0B
+ 93b3025fe103 Pulling fs layer 0B
+ 94e1b046a8f4 Pulling fs layer 0B
+ b765587a6cc6 Pulling fs layer 0B
+ d9059661ce70 Pulling fs layer 0B
+ bc944bc781e1 Pulling fs layer 0B
+ d9059661ce70 Already exists 0B
+ 7264a8db6415 Already exists 0B
+ eee371b9ce3f Already exists 0B
+ 93b3025fe103 Already exists 0B
+ bc944bc781e1 Download complete 0B
+ bc944bc781e1 Pull complete 0B
+ d85bba500c88 Download complete 0B
+ 574083b23f5d Downloading 1.049MB
+ 574083b23f5d Downloading 1.049MB
+ b7914c75f91e Download complete 0B
+ 574083b23f5d Downloading 2.097MB
+ 574083b23f5d Downloading 2.097MB
+ 574083b23f5d Downloading 3.961MB
+ 574083b23f5d Download complete 0B
+ 574083b23f5d Extracting 1B
+ 574083b23f5d Extracting 1B
+ 574083b23f5d Extracting 1B
+ 574083b23f5d Extracting 1B
+ 94e1b046a8f4 Download complete 0B
+ 94e1b046a8f4 Pull complete 0B
+ 574083b23f5d Extracting 1B
+ 574083b23f5d Extracting 1B
+ 574083b23f5d Pull complete 0B
+ d85bba500c88 Pull complete 0B
+ Image devopsdockeruh/scaling-exercise-calculator Pulled 
+ b765587a6cc6 Downloading 1.049MB
+ b765587a6cc6 Downloading 1.049MB
+ b765587a6cc6 Downloading 3.146MB
+ b765587a6cc6 Downloading 3.146MB
+ b765587a6cc6 Downloading 3.468MB
+ b765587a6cc6 Download complete 0B
+ b765587a6cc6 Extracting 1B
+ b765587a6cc6 Extracting 1B
+ b765587a6cc6 Extracting 1B
+ b765587a6cc6 Extracting 1B
+ b765587a6cc6 Extracting 1B
+ b765587a6cc6 Extracting 1B
+ b7914c75f91e Pull complete 0B
+ b765587a6cc6 Pull complete 0B
+ Image devopsdockeruh/scaling-exercise-compute Pulled 
+ Image load-balancer Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 611B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 73B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/jwilder/nginx-proxy:latest
+#3 ...
+
+#4 [auth] jwilder/nginx-proxy:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/jwilder/nginx-proxy:latest
+#3 DONE 2.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [1/1] FROM docker.io/jwilder/nginx-proxy:latest@sha256:cc6fb32ba22a53233d5335c0ace2bfbb95322a71707e94f5be8e59f4e5eda4cb
+#6 resolve docker.io/jwilder/nginx-proxy:latest@sha256:cc6fb32ba22a53233d5335c0ace2bfbb95322a71707e94f5be8e59f4e5eda4cb 0.0s done
+#6 DONE 0.2s
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:4e6b789192b7d3ebc6528aa0aee6a6f670e3e479ff002df7d2a7dff7bb50335c 0.0s done
+#7 exporting config sha256:7f6de078a8d98b588019bd005b84959f0aa5ba87ff71d2abfd46d5051e0d0824 0.0s done
+#7 exporting attestation manifest sha256:37be92899a4f752d81afa9a097ee11a5d2bac2228304b8e2ceb53ca081966733 0.0s done
+#7 exporting manifest list sha256:267b1c10a6f314e0b3d54c6efbe4a5408a949406c23adac245610962c8fab1c2 0.0s done
+#7 naming to docker.io/library/load-balancer:latest done
+#7 unpacking to docker.io/library/load-balancer:latest
+#7 ...
+
+#6 [1/1] FROM docker.io/jwilder/nginx-proxy:latest@sha256:cc6fb32ba22a53233d5335c0ace2bfbb95322a71707e94f5be8e59f4e5eda4cb
+#6 sha256:a1d019ed246b90fee1786face7378144c792778029263f789322a7197fb6cda6 654B / 654B 0.2s done
+#6 sha256:f1b2084520e8a39da975dc9c8e7ee787a974d668ca1fe813fbfe2d2891b485f1 3.04MB / 3.04MB 0.6s done
+#6 sha256:28390754bcb97a97dc57c3ba375ff00c10b0af240af60952573e561e37e47b3e 8.60MB / 8.60MB 1.0s done
+#6 sha256:4d054f7bb99aadf10e999837efaf14c160610e8ce2e5c33c2edb34f8e6ddc1f4 15.28kB / 15.28kB 1.0s done
+#6 sha256:c806ef033833756195db93c8ac9292f061aa23cb81eb71dcf709b9567d5771df 272B / 272B 0.7s done
+#6 DONE 1.2s
+
+#7 exporting to image
+#7 unpacking to docker.io/library/load-balancer:latest 1.3s done
+#7 DONE 1.4s
+
+#8 resolving provenance for metadata file
+#8 DONE 0.0s
+ Image load-balancer Built 
+ Network scaling-exercise_default Creating 
+ Network scaling-exercise_default Creating 
+ Network scaling-exercise_default Created 
+ Network scaling-exercise_default Created 
+ Container load-balancer Creating 
+ Container scaling-exercise-compute-3 Creating 
+ Container calculator Creating 
+ Container scaling-exercise-compute-1 Creating 
+ Container scaling-exercise-compute-2 Creating 
+ Container scaling-exercise-compute-1 Created 
+ Container scaling-exercise-compute-2 Created 
+ Container calculator Created 
+ Container scaling-exercise-compute-3 Created 
+ Container load-balancer Created 
+ Container load-balancer Starting 
+ Container calculator Starting 
+ Container scaling-exercise-compute-3 Starting 
+ Container load-balancer Started 
+ Container calculator Started 
+ Container scaling-exercise-compute-3 Started 
+ Container scaling-exercise-compute-2 Starting 
+ Container scaling-exercise-compute-2 Started 
+ Container scaling-exercise-compute-1 Starting 
+ Container scaling-exercise-compute-1 Started 

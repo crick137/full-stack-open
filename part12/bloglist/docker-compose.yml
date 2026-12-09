@@ -1,0 +1,28 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+  server:
+    build:
+      context: ../../part7/bloglist
+      dockerfile: ../../part12/bloglist/server.Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - MONGODB_URI=mongodb://mongo:27017/bloglist
+      - SECRET=testsecret
+      - NODE_ENV=production
+    depends_on:
+      - mongo
+  client:
+    build:
+      context: ../../part7/bloglist/client
+      dockerfile: ../../../part12/bloglist/client.Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
+volumes:
+  mongo-data:

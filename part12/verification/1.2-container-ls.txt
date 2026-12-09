@@ -1,0 +1,16 @@
+CONTAINER ID   IMAGE                                      COMMAND                  CREATED         STATUS                     PORTS     NAMES
+62134b55790d   ubuntu                                     "sh -c 'while true; …"   4 minutes ago   Up 4 minutes                         ex14
+3fc5975674c6   devopsdockeruh/simple-web-service:ubuntu   "/usr/src/app/server"    5 minutes ago   Up 5 minutes                         ex13
+a3fdae20dd10   hello-world                                "/hello"                 5 minutes ago   Exited (0) 5 minutes ago             crazy_curran
+baecdcdbb61a   hello-world                                "/hello"                 7 minutes ago   Exited (0) 7 minutes ago             vigilant_mclean
+IMAGE                                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+devopsdockeruh/pull_exercise:latest        7c0635934049        118MB         25.7MB        
+devopsdockeruh/simple-web-service:ubuntu   d44e1dce3987        126MB         33.7MB   U    
+haproxy:latest                             963e56e93ee9        179MB         50.3MB        
+hello-world:latest                         d773b3043ff1       25.9kB         9.49kB   U    
+httpd:latest                               eef26a140e28        177MB         47.7MB        
+nginx:latest                               6a3df739b631        243MB         66.8MB        
+node:latest                                7cac8c49096b       1.82GB          469MB        
+postgres:latest                            4ea94de574c1        681MB          176MB        
+redis:latest                               388ac71aef24        259MB         70.2MB        
+ubuntu:latest                              a8417def3fc3        163MB         45.9MB   U    
