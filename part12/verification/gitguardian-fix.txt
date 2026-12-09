@@ -1,0 +1,9 @@
+GitGuardian password fix verification (2026-12-09)
+
+Finding: GitGuardian flagged a hardcoded Generic Password in the course example code: the default fallback "postgres" for POSTGRES_PASSWORD in part12/example-backend/pgconnection/trypostgres.go, and POSTGRES_PASSWORD=postgres in part12/example-app/docker-compose.yml. This was the example apps local development default, not a real credential, so no real password needed rotation.
+
+Fix: trypostgres.go fallback changed to empty string (reads POSTGRES_PASSWORD env only); docker-compose.yml now uses POSTGRES_HOST_AUTH_METHOD=trust (no password literal) and the backend no longer sets POSTGRES_PASSWORD. History was rewritten (single squashed commit on part12, force-pushed) so no commit in PR #2 contains the hardcoded password. Branch main was not touched.
+
+Result: gh pr checks 2 on head 2a10cc2 (2026-12-09 11:58 CST): All checks were successful, GitGuardian Security Checks passed (1s).
+
+Trust-auth re-verification (2026-12-09): after deleting ./database and compose up --build, /api/ping -> pong, /api/messages -> id 1 pong; POST trust-auth retest message id 2, compose down + up, message persisted.
