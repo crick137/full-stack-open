@@ -11,10 +11,6 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - 'part7/bloglist/**'
-      - 'part7/bloglist-tests/**'
-      - '.github/workflows/part7-bloglist-tests.yml'
 
 jobs:
   server-lint:

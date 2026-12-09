@@ -1,0 +1,67 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 379B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-8
+#2 DONE 1.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:8-jre
+#3 DONE 1.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/maven:3.9-eclipse-temurin-8@sha256:0f402712b7a469189cfea5ec69cdcadcb32b22aaf1ea62777ab925c3d8470175
+#6 resolve docker.io/library/maven:3.9-eclipse-temurin-8@sha256:0f402712b7a469189cfea5ec69cdcadcb32b22aaf1ea62777ab925c3d8470175 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:8-jre@sha256:d774fec55d96905c7f78de59586ce17cc2ece698116cba0a6906a957b3d8543e
+#7 resolve docker.io/library/eclipse-temurin:8-jre@sha256:d774fec55d96905c7f78de59586ce17cc2ece698116cba0a6906a957b3d8543e
+#7 resolve docker.io/library/eclipse-temurin:8-jre@sha256:d774fec55d96905c7f78de59586ce17cc2ece698116cba0a6906a957b3d8543e 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 2/3] WORKDIR /usr/src/app
+#8 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 2.12kB done
+#5 DONE 0.0s
+
+#9 [build 2/7] WORKDIR /usr/src/app
+#9 CACHED
+
+#10 [build 3/7] COPY pom.xml mvnw ./
+#10 CACHED
+
+#11 [build 4/7] COPY .mvn .mvn
+#11 CACHED
+
+#12 [build 5/7] RUN mvn -q dependency:go-offline -DskipTests || true
+#12 DONE 25.7s
+
+#13 [build 6/7] COPY src src
+#13 DONE 0.1s
+
+#14 [build 7/7] RUN mvn -q -DskipTests package
+#14 DONE 6.1s
+
+#15 [stage-1 3/3] COPY --from=build /usr/src/app/target/*.jar app.jar
+#15 DONE 0.4s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.7s done
+#16 exporting manifest sha256:50c07a2f91641fb2a4edff2c22a12098e32e082a1ea0d0bd5af15620237fba4d 0.0s done
+#16 exporting config sha256:e01a5b37c456bc0f999cfaab7099ca4bee738ae387959a2e7e37a9898904a757 0.0s done
+#16 exporting attestation manifest sha256:6c933af2eda757c548209581134c9c85533590623155db8b44e6cd692e52ce5f 0.0s done
+#16 exporting manifest list sha256:935befe467f31745156096a98c03d115f49f267048e510eb5cce5e128896ff5c 0.0s done
+#16 naming to docker.io/library/spring-example:latest done
+#16 unpacking to docker.io/library/spring-example:latest
+#16 unpacking to docker.io/library/spring-example:latest 1.9s done
+#16 DONE 2.7s

@@ -1,0 +1,10 @@
+devopsdockeruh/pull_exercise:latest 118MB
+devopsdockeruh/simple-web-service:ubuntu 126MB
+haproxy:latest 179MB
+hello-world:latest 25.9kB
+httpd:latest 177MB
+nginx:latest 243MB
+node:latest 1.82GB
+postgres:latest 681MB
+redis:latest 259MB
+ubuntu:latest 163MB

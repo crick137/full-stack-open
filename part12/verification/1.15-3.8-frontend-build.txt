@@ -1,0 +1,68 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 575B done
+#1 DONE 0.0s
+
+#2 [auth] library/node:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/nginx:alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/node:16-alpine
+#4 DONE 1.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 87B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/node:16-alpine@sha256:a1f9d027912b58a7c75be7716c97cfbc6d3099f3a97ed84aa490be9dee20e787
+#6 resolve docker.io/library/node:16-alpine@sha256:a1f9d027912b58a7c75be7716c97cfbc6d3099f3a97ed84aa490be9dee20e787 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/5] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#7 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 1.84kB done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /usr/src/app
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 CACHED
+
+#12 [build 6/6] RUN npm run build
+#12 CACHED
+
+#13 [build 4/6] RUN npm ci
+#13 CACHED
+
+#14 [stage-1 2/5] COPY --from=build /usr/src/app/build /usr/share/nginx/html
+#14 CACHED
+
+#15 [stage-1 3/5] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#15 CACHED
+
+#16 [stage-1 4/5] RUN mkdir -p /var/cache/nginx /var/log/nginx
+#16 DONE 0.3s
+
+#17 [stage-1 5/5] RUN chown -R nginx:nginx /run /var/log/nginx /var/cache/nginx /usr/share/nginx/html /etc/nginx/conf.d
+#17 DONE 0.4s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.2s done
+#18 exporting manifest sha256:5cd2eaea682fbc903c38f58b54932e590fe28e3ff5453fdc2e1132d73f0a3d4a 0.0s done
+#18 exporting config sha256:8dd89880cc23818609bf7a785622f54287043fdbe57edec361afeacafc9ee267 0.0s done
+#18 exporting attestation manifest sha256:0382068f1d05bbfcb068efc39ad1df946c0da85e73172813c30a88105aab989b 0.0s done
+#18 exporting manifest list sha256:fad6b55c56dfb72c4cae09ca3075b82567db71902ff2333881d7e7df4947f261 0.0s done
+#18 naming to docker.io/library/example-frontend:latest done
+#18 unpacking to docker.io/library/example-frontend:latest 0.1s done
+#18 DONE 0.3s

@@ -1,0 +1,39 @@
+flowchart TB
+  Internet[Internet - users over HTTP]
+  Laptop[Developer laptop - kubectl]
+  subgraph Cluster[Cluster - Kubernetes cluster]
+    LB[Service: LoadBalancer / Ingress]
+    subgraph Node1[Node 1 - host machine 1]
+      FE1[Pod: example-frontend - Container: nginx]
+      BE1[Pod: example-backend - Container: Go server]
+      SVC1[Service: example-app]
+    end
+    subgraph Node2[Node 2 - host machine 2]
+      FE2[Pod: example-frontend replica - Container: nginx]
+      BE2[Pod: example-backend replica - Container: Go server]
+      PG[Pod: postgres - Container: postgres]
+      VOL1[Volume: postgres data]
+    end
+    subgraph Node3[Node 3 - host machine 3]
+      CL[Pod: bloglist client - Container: nginx]
+      SV[Pod: bloglist server - Container: node]
+      MO[Pod: mongo - Container: mongo]
+      VOL2[Volume: mongo data]
+      SVC2[Service: bloglist]
+    end
+  end
+  Internet --> LB
+  LB --> SVC1
+  LB --> SVC2
+  SVC1 --> FE1
+  SVC1 --> FE2
+  FE1 --> BE1
+  FE2 --> BE2
+  BE1 --> PG
+  BE2 --> PG
+  PG --> VOL1
+  SVC2 --> CL
+  CL --> SV
+  SV --> MO
+  MO --> VOL2
+  Laptop --> Cluster

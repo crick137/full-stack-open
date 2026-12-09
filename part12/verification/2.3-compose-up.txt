@@ -1,0 +1,86 @@
+ Image exercise-23-compute Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 582B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 146B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:16-alpine
+#3 ...
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:16-alpine
+#3 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 52B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:16-alpine@sha256:a1f9d027912b58a7c75be7716c97cfbc6d3099f3a97ed84aa490be9dee20e787
+#6 resolve docker.io/library/node:16-alpine@sha256:a1f9d027912b58a7c75be7716c97cfbc6d3099f3a97ed84aa490be9dee20e787 0.0s done
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 119.68kB done
+#7 DONE 0.0s
+
+#8 [2/5] WORKDIR /usr/app
+#8 DONE 0.1s
+
+#9 [3/5] COPY package* .
+#9 DONE 0.0s
+
+#10 [4/5] RUN npm ci
+#10 4.295 
+#10 4.295 added 177 packages, and audited 178 packages in 3s
+#10 4.295 
+#10 4.295 18 packages are looking for funding
+#10 4.295   run `npm fund` for details
+#10 4.339 
+#10 4.339 20 vulnerabilities (3 low, 5 moderate, 10 high, 2 critical)
+#10 4.339 
+#10 4.339 To address all issues, run:
+#10 4.339   npm audit fix
+#10 4.339 
+#10 4.339 Run `npm audit` for details.
+#10 4.342 npm notice 
+#10 4.342 npm notice New major version of npm available! 8.19.4 -> 12.2.3
+#10 4.342 npm notice Changelog: <https://github.com/npm/cli/releases/tag/v12.2.3>
+#10 4.342 npm notice Run `npm install -g npm@12.2.3` to update!
+#10 4.342 npm notice 
+#10 DONE 5.0s
+
+#11 [5/5] COPY . .
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.7s done
+#12 exporting manifest sha256:c89e9f6892ee7916557e26e8026ccf4386df3c3ab6893af731ebfae3f257f36e 0.0s done
+#12 exporting config sha256:1c0f8675cc01f4123c01672b6776ab57d5d9a2b1974027b94251ee9c69918515 0.0s done
+#12 exporting attestation manifest sha256:824e39d9d62e337adcda72c5d88519b73e75a63b5acd812709960b89325b23fa 0.0s done
+#12 exporting manifest list sha256:bf63ff5228e93c1ad6d3664983622aa7c7531afb1c9836349478ade96e16d4a4 0.0s done
+#12 naming to docker.io/library/exercise-23-compute:latest done
+#12 unpacking to docker.io/library/exercise-23-compute:latest
+#12 unpacking to docker.io/library/exercise-23-compute:latest 2.6s done
+#12 DONE 3.4s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image exercise-23-compute Built 
+ Network exercise-23_default Creating 
+ Network exercise-23_default Creating 
+ Network exercise-23_default Created 
+ Network exercise-23_default Created 
+ Container exercise-23-compute-1 Creating 
+ Container exercise-23-compute-1 Created 
+ Container exercise-23-nginx-1 Creating 
+ Container exercise-23-nginx-1 Created 
+ Container exercise-23-compute-1 Starting 
+ Container exercise-23-compute-1 Started 
+ Container exercise-23-nginx-1 Starting 
+ Container exercise-23-nginx-1 Started 

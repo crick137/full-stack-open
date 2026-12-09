@@ -1,0 +1,6 @@
+   6 |     COPY src src
+   7 | >>> RUN ./mvnw -q -DskipTests package
+   8 |     FROM eclipse-temurin:8-jre
+   9 |     WORKDIR /usr/src/app
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c ./mvnw -q -DskipTests package" did not complete successfully: exit code: 1

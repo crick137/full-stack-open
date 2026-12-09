@@ -1,0 +1,4 @@
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED          STATUS          PORTS
+exercise-24-compute-1   exercise-24-compute   "docker-entrypoint.s…"   compute   16 seconds ago   Up 15 seconds   3000/tcp
+exercise-24-nginx-1     nginx:alpine          "/docker-entrypoint.…"   nginx     16 seconds ago   Up 15 seconds   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+exercise-24-redis-1     redis:alpine          "docker-entrypoint.s…"   redis     19 seconds ago   Up 15 seconds   6379/tcp

@@ -1,0 +1,127 @@
+ Image redis:alpine Pulling 
+ ca5e9f77f69e Pulling fs layer 0B
+ 74c614fb2c68 Pulling fs layer 0B
+ 541e7115be5c Pulling fs layer 0B
+ be6911281b58 Pulling fs layer 0B
+ fab26aba83d9 Pulling fs layer 0B
+ f576f7c3a9cf Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ ca5e9f77f69e Download complete 0B
+ 74c614fb2c68 Downloading 3.853MB
+ 74c614fb2c68 Download complete 0B
+ 541e7115be5c Download complete 0B
+ 74c614fb2c68 Extracting 1B
+ be6911281b58 Download complete 0B
+ fab26aba83d9 Downloading 4.194MB
+ 74c614fb2c68 Extracting 1B
+ fab26aba83d9 Downloading 22.02MB
+ f576f7c3a9cf Download complete 0B
+ 74c614fb2c68 Extracting 1B
+ fab26aba83d9 Downloading 38.8MB
+ 74c614fb2c68 Extracting 1B
+ fab26aba83d9 Downloading 41.36MB
+ 74c614fb2c68 Extracting 1B
+ 6a889b3d127b Downloading 31.3kB
+ fab26aba83d9 Downloading 41.36MB
+ 74c614fb2c68 Extracting 1B
+ fab26aba83d9 Downloading 41.36MB
+ 6a889b3d127b Downloading 31.3kB
+ 74c614fb2c68 Extracting 1B
+ 6a889b3d127b Downloading 31.3kB
+ fab26aba83d9 Downloading 41.36MB
+ 74c614fb2c68 Extracting 2B
+ 6a889b3d127b Downloading 31.3kB
+ fab26aba83d9 Downloading 41.36MB
+ 74c614fb2c68 Extracting 2B
+ 6a889b3d127b Downloading 31.3kB
+ fab26aba83d9 Downloading 41.36MB
+ 74c614fb2c68 Extracting 2B
+ 6a889b3d127b Download complete 0B
+ fab26aba83d9 Download complete 0B
+ 74c614fb2c68 Pull complete 0B
+ 541e7115be5c Pull complete 0B
+ be6911281b58 Extracting 1B
+ be6911281b58 Extracting 1B
+ a17ebae9b79a Downloading 470.7kB
+ be6911281b58 Pull complete 0B
+ fab26aba83d9 Extracting 1B
+ a17ebae9b79a Download complete 0B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ fab26aba83d9 Extracting 1B
+ f576f7c3a9cf Pull complete 0B
+ fab26aba83d9 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ ca5e9f77f69e Pull complete 0B
+ Image redis:alpine Pulled 
+ Image exercise-24-compute Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 582B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 146B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:16-alpine
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 52B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 190B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/node:16-alpine@sha256:a1f9d027912b58a7c75be7716c97cfbc6d3099f3a97ed84aa490be9dee20e787
+#6 resolve docker.io/library/node:16-alpine@sha256:a1f9d027912b58a7c75be7716c97cfbc6d3099f3a97ed84aa490be9dee20e787 0.0s done
+#6 DONE 0.0s
+
+#7 [4/5] RUN npm ci
+#7 CACHED
+
+#8 [2/5] WORKDIR /usr/app
+#8 CACHED
+
+#9 [3/5] COPY package* .
+#9 CACHED
+
+#10 [5/5] COPY . .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:7f8770fb2bfafd213038cd9d180432b2722fd06fc87a3ab81e542fc89a61d98f 0.0s done
+#11 exporting config sha256:18d4ac4d33aa0bb68e5536076a02ef733318b34bc6c7c1dff327257c1aa37ab5 0.0s done
+#11 exporting attestation manifest sha256:5484209dd60ce1f6c17b223e446389c6d43528cbc5963c6209e42d845f7783d6 0.0s done
+#11 exporting manifest list sha256:bdb8860016fbb1db49bb7cb0aa738f96af4065801955247db2e6b69f69ba85fb 0.0s done
+#11 naming to docker.io/library/exercise-24-compute:latest done
+#11 unpacking to docker.io/library/exercise-24-compute:latest 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image exercise-24-compute Built 
+ Network exercise-24_default Creating 
+ Network exercise-24_default Creating 
+ Network exercise-24_default Created 
+ Network exercise-24_default Created 
+ Container exercise-24-redis-1 Creating 
+ Container exercise-24-redis-1 Created 
+ Container exercise-24-compute-1 Creating 
+ Container exercise-24-compute-1 Created 
+ Container exercise-24-nginx-1 Creating 
+ Container exercise-24-nginx-1 Created 
+ Container exercise-24-redis-1 Starting 
+ Container exercise-24-redis-1 Started 
+ Container exercise-24-compute-1 Starting 
+ Container exercise-24-compute-1 Started 
+ Container exercise-24-nginx-1 Starting 
+ Container exercise-24-nginx-1 Started 

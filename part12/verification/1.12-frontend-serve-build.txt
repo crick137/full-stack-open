@@ -1,0 +1,284 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.serve
+#1 transferring dockerfile: 333B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:16
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:16
+#2 DONE 2.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 87B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 709.37kB 0.0s done
+#5 DONE 0.1s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 resolve docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b 0.0s done
+#6 DONE 0.2s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 sha256:ee7d78be1eb92caf6ae84fc3af736b23eca018d5dedc967ae5bdee6d7082403b 0B / 450B 0.2s
+#6 sha256:ee7d78be1eb92caf6ae84fc3af736b23eca018d5dedc967ae5bdee6d7082403b 450B / 450B 0.2s done
+#6 sha256:ca266fd6192108b67fb57b74753a8c4ca5d8bd458baae3d4df7ce9f42dedcc1d 0B / 2.27MB 0.3s
+#6 sha256:0e421f66aff42bb069dffc26af6d132194b22a1082b08c5ef7cd69c627783c04 0B / 34.79MB 0.2s
+#6 sha256:ae3b95bbaa61ce24cefdd89e7c74d6fbd7713b2bcae93af47063d06bd7e02172 0B / 4.20kB 0.2s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 0B / 191.90MB 0.2s
+#6 sha256:ca266fd6192108b67fb57b74753a8c4ca5d8bd458baae3d4df7ce9f42dedcc1d 2.27MB / 2.27MB 0.5s done
+#6 sha256:0e421f66aff42bb069dffc26af6d132194b22a1082b08c5ef7cd69c627783c04 14.68MB / 34.79MB 0.8s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 0B / 51.89MB 0.2s
+#6 sha256:0e421f66aff42bb069dffc26af6d132194b22a1082b08c5ef7cd69c627783c04 34.79MB / 34.79MB 0.9s
+#6 sha256:ae3b95bbaa61ce24cefdd89e7c74d6fbd7713b2bcae93af47063d06bd7e02172 4.20kB / 4.20kB 0.9s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 12.58MB / 191.90MB 0.9s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 9.44MB / 51.89MB 0.6s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 18.87MB / 51.89MB 0.8s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 32.08MB / 191.90MB 1.2s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 28.26MB / 51.89MB 0.9s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 42.93MB / 191.90MB 1.4s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 38.80MB / 51.89MB 1.1s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 47.19MB / 51.89MB 1.2s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 60.82MB / 191.90MB 1.7s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 51.89MB / 51.89MB 1.4s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 73.40MB / 191.90MB 1.8s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 94.11MB / 191.90MB 2.0s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 103.81MB / 191.90MB 2.7s
+#6 sha256:0e421f66aff42bb069dffc26af6d132194b22a1082b08c5ef7cd69c627783c04 34.79MB / 34.79MB 3.1s done
+#6 sha256:ae3b95bbaa61ce24cefdd89e7c74d6fbd7713b2bcae93af47063d06bd7e02172 4.20kB / 4.20kB 3.1s done
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 143.65MB / 191.90MB 3.0s
+#6 sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 51.89MB / 51.89MB 2.6s done
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 173.02MB / 191.90MB 3.2s
+#6 sha256:7e9bf114588c05b2df612b083b96582f3b8dbf51647aa6138a50d09d42df2454 0B / 17.58MB 0.2s
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 0B / 50.50MB 0.2s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 186.65MB / 191.90MB 3.3s
+#6 sha256:7e9bf114588c05b2df612b083b96582f3b8dbf51647aa6138a50d09d42df2454 4.19MB / 17.58MB 0.3s
+#6 sha256:7e9bf114588c05b2df612b083b96582f3b8dbf51647aa6138a50d09d42df2454 17.58MB / 17.58MB 0.5s
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 16.64MB / 50.50MB 0.5s
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 29.36MB / 50.50MB 0.6s
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 38.80MB / 50.50MB 0.8s
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 44.11MB / 50.50MB 0.9s
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 50.50MB / 50.50MB 1.1s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 191.90MB / 191.90MB 8.4s
+#6 sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 191.90MB / 191.90MB 8.5s done
+#6 sha256:7e9bf114588c05b2df612b083b96582f3b8dbf51647aa6138a50d09d42df2454 17.58MB / 17.58MB 5.5s done
+#6 sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 50.50MB / 50.50MB 5.5s done
+#6 extracting sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017
+#6 extracting sha256:311da6c465ea1576925360eba391bcd32dece9be95960a0bc9ffcb25fe712017 1.8s done
+#6 DONE 10.8s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 extracting sha256:7e9bf114588c05b2df612b083b96582f3b8dbf51647aa6138a50d09d42df2454
+#6 extracting sha256:7e9bf114588c05b2df612b083b96582f3b8dbf51647aa6138a50d09d42df2454 0.5s done
+#6 DONE 11.3s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 extracting sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5
+#6 extracting sha256:ffd9397e94b74abcb54e514f1430e00f604328d1f895eadbd482f08cc02444e5 3.5s done
+#6 DONE 14.8s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 extracting sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e
+#6 extracting sha256:513d779256048c961239af5f500589330546b072775217272e19ffae1635e98e 18.7s done
+#6 DONE 33.5s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 extracting sha256:ae3b95bbaa61ce24cefdd89e7c74d6fbd7713b2bcae93af47063d06bd7e02172
+#6 extracting sha256:ae3b95bbaa61ce24cefdd89e7c74d6fbd7713b2bcae93af47063d06bd7e02172 0.5s done
+#6 DONE 34.0s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 extracting sha256:0e421f66aff42bb069dffc26af6d132194b22a1082b08c5ef7cd69c627783c04
+#6 extracting sha256:0e421f66aff42bb069dffc26af6d132194b22a1082b08c5ef7cd69c627783c04 1.4s done
+#6 DONE 35.4s
+
+#6 [1/7] FROM docker.io/library/node:16@sha256:f77a1aef2da8d83e45ec990f45df50f1a286c5fe8bbfb8c6e4246c6389705c0b
+#6 extracting sha256:ca266fd6192108b67fb57b74753a8c4ca5d8bd458baae3d4df7ce9f42dedcc1d 0.1s done
+#6 extracting sha256:ee7d78be1eb92caf6ae84fc3af736b23eca018d5dedc967ae5bdee6d7082403b 0.0s done
+#6 DONE 35.5s
+
+#7 [2/7] WORKDIR /usr/src/app
+#7 DONE 4.5s
+
+#8 [3/7] COPY package.json package-lock.json ./
+#8 DONE 0.1s
+
+#9 [4/7] RUN npm ci
+#9 2.033 npm WARN old lockfile 
+#9 2.034 npm WARN old lockfile The package-lock.json file was created with an old version of npm,
+#9 2.034 npm WARN old lockfile so supplemental metadata must be fetched from the registry.
+#9 2.034 npm WARN old lockfile 
+#9 2.034 npm WARN old lockfile This is a one-time fix-up, please be patient...
+#9 2.034 npm WARN old lockfile 
+#9 33.47 npm WARN deprecated whatwg-encoding@1.0.5: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+#9 33.59 npm WARN deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+#9 33.84 npm WARN deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+#9 34.31 npm WARN deprecated stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+#9 34.48 npm WARN deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+#9 34.53 npm WARN deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+#9 34.65 npm WARN deprecated source-map-url@0.4.0: See https://github.com/lydell/source-map-url#deprecated
+#9 34.77 npm WARN deprecated rollup-plugin-terser@5.3.1: This package has been deprecated and is no longer maintained. Please use @rollup/plugin-terser
+#9 34.77 npm WARN deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+#9 34.88 npm WARN deprecated request-promise-native@1.0.9: request-promise-native has been deprecated because it extends the now deprecated request package, see https://github.com/request/request/issues/3142
+#9 34.88 npm WARN deprecated sane@4.1.0: some dependency vulnerabilities fixed, support for node < 10 dropped, and newer ECMAScript syntax/features added
+#9 35.01 npm WARN deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+#9 35.51 npm WARN deprecated rollup-plugin-babel@4.4.0: This package has been deprecated and is no longer maintained. Please use @rollup/plugin-babel.
+#9 35.77 npm WARN deprecated q@1.5.1: You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
+#9 35.77 npm WARN deprecated 
+#9 35.77 npm WARN deprecated (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
+#9 35.87 npm WARN deprecated querystring@0.2.0: The querystring API is considered Legacy. new code should use the URLSearchParams API instead.
+#9 37.34 npm WARN deprecated workbox-google-analytics@5.1.4: It is not compatible with newer versions of GA starting with v4, as long as you are using GAv3 it should be ok, but the package is not longer being maintained
+#9 37.49 npm WARN deprecated path-dirname@1.0.2: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+#9 37.85 npm WARN deprecated tar@6.0.5: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#9 37.87 npm WARN deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+#9 38.10 npm WARN deprecated move-concurrently@1.0.1: This package is no longer supported.
+#9 38.21 npm WARN deprecated lodash.template@4.5.0: This package is deprecated. Use https://socket.dev/npm/package/eta instead.
+#9 38.91 npm WARN deprecated is-data-descriptor@0.1.4: Please upgrade to v0.1.5
+#9 38.96 npm WARN deprecated is-accessor-descriptor@0.1.6: Please upgrade to v0.1.7
+#9 39.01 npm WARN deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#9 39.15 npm WARN deprecated har-validator@5.1.5: this library is no longer supported
+#9 39.23 npm WARN deprecated glob@7.1.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#9 39.39 npm WARN deprecated flatten@1.0.3: flatten is deprecated in favor of utility frameworks such as lodash.
+#9 39.52 npm WARN deprecated figgy-pudding@3.5.2: This module is no longer supported.
+#9 39.62 npm WARN deprecated fs-write-stream-atomic@1.0.10: This package is no longer supported.
+#9 39.75 npm WARN deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#9 40.12 npm WARN deprecated domexception@2.0.1: Use your platform's native DOMException instead
+#9 41.12 npm WARN deprecated copy-concurrently@1.0.5: This package is no longer supported.
+#9 42.08 npm WARN deprecated abab@2.0.5: Use your platform's native atob() and btoa() methods instead
+#9 42.15 npm WARN deprecated babel-eslint@10.1.0: babel-eslint is now @babel/eslint-parser. This package will no longer receive updates.
+#9 42.30 npm WARN deprecated svgo@1.3.2: This SVGO version is no longer supported. Upgrade to v2.x.x.
+#9 42.49 npm WARN deprecated @npmcli/move-file@1.0.1: This functionality has been moved to @npmcli/fs
+#9 42.63 npm WARN deprecated @hapi/topo@3.1.6: This version has been deprecated and is no longer supported or maintained
+#9 42.66 npm WARN deprecated @hapi/bourne@1.3.2: This version has been deprecated and is no longer supported or maintained
+#9 43.06 npm WARN deprecated @hapi/address@2.1.4: Moved to 'npm install @sideway/address'
+#9 43.30 npm WARN deprecated @babel/plugin-proposal-unicode-property-regex@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-unicode-property-regex instead.
+#9 43.30 npm WARN deprecated @babel/plugin-proposal-private-methods@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-methods instead.
+#9 43.30 npm WARN deprecated @babel/plugin-proposal-object-rest-spread@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-object-rest-spread instead.
+#9 43.33 npm WARN deprecated @babel/plugin-proposal-numeric-separator@7.12.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
+#9 43.33 npm WARN deprecated @babel/plugin-proposal-logical-assignment-operators@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-logical-assignment-operators instead.
+#9 43.34 npm WARN deprecated @babel/plugin-proposal-json-strings@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-json-strings instead.
+#9 43.34 npm WARN deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
+#9 43.37 npm WARN deprecated @babel/plugin-proposal-class-properties@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
+#9 43.37 npm WARN deprecated @babel/plugin-proposal-dynamic-import@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-dynamic-import instead.
+#9 43.53 npm WARN deprecated @babel/plugin-proposal-optional-catch-binding@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-catch-binding instead.
+#9 43.57 npm WARN deprecated @babel/plugin-proposal-export-namespace-from@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-export-namespace-from instead.
+#9 43.60 npm WARN deprecated @hapi/hoek@8.5.1: This version has been deprecated and is no longer supported or maintained
+#9 43.61 npm WARN deprecated @babel/plugin-proposal-optional-chaining@7.12.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
+#9 43.66 npm WARN deprecated @babel/plugin-proposal-async-generator-functions@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-async-generator-functions instead.
+#9 44.16 npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+#9 44.39 npm WARN deprecated axios@0.21.0: Critical security vulnerability fixed in v0.21.1. For more information, see https://github.com/axios/axios/pull/3410
+#9 44.40 npm WARN deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#9 44.92 npm WARN deprecated is-accessor-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 45.17 npm WARN deprecated is-data-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 45.48 npm WARN deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#9 45.84 npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+#9 45.93 npm WARN deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#9 46.96 npm WARN deprecated @hapi/joi@15.1.1: Switch to 'npm install joi'
+#9 48.16 npm WARN deprecated is-accessor-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 48.16 npm WARN deprecated is-data-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 48.82 npm WARN deprecated is-data-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 48.82 npm WARN deprecated is-accessor-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 48.89 npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+#9 49.00 npm WARN deprecated is-data-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 49.00 npm WARN deprecated is-accessor-descriptor@1.0.0: Please upgrade to v1.0.1
+#9 49.08 npm WARN deprecated @babel/plugin-proposal-optional-chaining@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
+#9 49.09 npm WARN deprecated @babel/plugin-proposal-numeric-separator@7.12.1: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
+#9 49.25 npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+#9 49.49 npm WARN deprecated @material-ui/system@4.11.2: You can now upgrade to @mui/system. See the guide: https://mui.com/guides/migration-v4/
+#9 51.07 npm WARN deprecated @material-ui/styles@4.11.2: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
+#9 52.47 npm WARN deprecated eslint@7.15.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#9 57.46 npm WARN deprecated core-js-pure@3.8.1: core-js-pure@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js-pure.
+#9 57.48 npm WARN deprecated core-js@2.6.12: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+#9 57.49 npm WARN deprecated core-js@3.8.1: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+#9 64.89 npm WARN deprecated @material-ui/core@4.11.2: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
+#9 70.14 npm WARN deprecated @material-ui/icons@4.11.2: You can now upgrade to @mui/icons. See the guide: https://mui.com/guides/migration-v4/
+#9 70.85 
+#9 70.85 added 1943 packages, and audited 1944 packages in 1m
+#9 70.85 
+#9 70.85 125 packages are looking for funding
+#9 70.85   run `npm fund` for details
+#9 71.20 npm notice 
+#9 71.20 npm notice New major version of npm available! 8.19.4 -> 12.2.3
+#9 71.20 npm notice
+#9 71.20 226 vulnerabilities (6 low, 134 moderate, 63 high, 23 critical)
+#9 71.20 
+#9 71.20 To address issues that do not require attention, run:
+#9 71.20   npm audit fix
+#9 71.20 
+#9 71.20 To address all issues (including breaking changes), run:
+#9 71.20   npm audit fix --force
+#9 71.20 
+#9 71.20 Run `npm audit` for details.
+#9 71.20  Changelog: <https://github.com/npm/cli/releases/tag/v12.2.3>
+#9 71.20 npm notice Run `npm install -g npm@12.2.3` to update!
+#9 71.20 npm notice 
+#9 DONE 74.4s
+
+#10 [5/7] COPY . .
+#10 DONE 1.3s
+
+#11 [6/7] RUN npm run build
+#11 0.792 
+#11 0.792 > example-frontend@0.1.0 build
+#11 0.792 > react-scripts build
+#11 0.792 
+#11 2.223 (node:25) [DEP0148] DeprecationWarning: Use of deprecated folder mapping "./" in the "exports" field module resolution of the package at /usr/src/app/node_modules/postcss-safe-parser/node_modules/postcss/package.json.
+#11 2.223 Update this package.json to use a subpath pattern like "./*".
+#11 2.223 (Use `node --trace-deprecation ...` to show where the warning was created)
+#11 2.227 Creating an optimized production build...
+#11 2.726 Browserslist: caniuse-lite is outdated. Please run:
+#11 2.726 npx browserslist@latest --update-db
+#11 2.726 
+#11 2.726 Why you should do it regularly:
+#11 2.726 https://github.com/browserslist/browserslist#browsers-data-updating
+#11 17.86 Compiled successfully.
+#11 17.86 
+#11 17.86 File sizes after gzip:
+#11 17.86 
+#11 17.87   77.24 KB  build/static/js/2.43ca3586.chunk.js
+#11 17.87   1.81 KB   build/static/js/main.d7844383.chunk.js
+#11 17.87   781 B     build/static/js/runtime-main.223e45fb.js
+#11 17.88   235 B     build/static/css/main.eaa5d75e.chunk.css
+#11 17.88 
+#11 17.88 The project was built assuming it is hosted at /.
+#11 17.88 You can control this with the homepage field in your package.json.
+#11 17.88 
+#11 17.88 The build folder is ready to be deployed.
+#11 17.88 You may serve it with a static server:
+#11 17.88 
+#11 17.88   npm install -g serve
+#11 17.88   serve -s build
+#11 17.88 
+#11 17.88 Find out more about deployment here:
+#11 17.88 
+#11 17.88   https://cra.link/deployment
+#11 17.88 
+#11 DONE 18.1s
+
+#12 [7/7] RUN npm install -g serve
+#12 2.431 
+#12 2.431 added 67 packages, and audited 68 packages in 2s
+#12 2.432 
+#12 2.432 20 packages are looking for funding
+#12 2.432   run `npm fund` for details
+#12 2.433 
+#12 2.433 found 0 vulnerabilities
+#12 DONE 2.8s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 17.2s done
+#13 exporting manifest sha256:ca76745f05e879e692393ac6997a40e883410237288ce6053971d2403640eed1 0.0s done
+#13 exporting config sha256:607f8e75bfd124f4f2644f25f53d5db8f717add784f0c6ac9053a3969fc793f8 0.0s done
+#13 exporting attestation manifest sha256:3a5136b13a107689e2972cf396a51ac9104663cc94ff4d0755419cbe81bd6fda 0.0s done
+#13 exporting manifest list sha256:b927b143116ef2c266ad5e977b1a070f8de8a9b8fd2f274786e724c86878edca 0.0s done
+#13 naming to docker.io/library/example-frontend-serve:latest done
+#13 unpacking to docker.io/library/example-frontend-serve:latest
+#13 unpacking to docker.io/library/example-frontend-serve:latest 55.7s done
+#13 DONE 73.1s

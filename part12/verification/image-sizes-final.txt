@@ -1,0 +1,6 @@
+example-backend:latest 30.3MB
+example-backend-simple:latest 1.54GB
+example-frontend:latest 106MB
+example-frontend-serve:latest 2.13GB
+spring-example:latest 425MB
+curler:latest 141MB
