@@ -84,7 +84,7 @@ npm run migration:down
 - 冒烟：`verification/smoke-test.txt` 记录的 curl 全流程全部通过，包括登出返回 204、旧 token 再请求返回 401 `{"error":"session expired or logged out"}`。
 - 回滚：`npm run migration:down` 撤销 `20261209_04_add_sessions.js`，`migrations` 表剩 4 条、`sessions` 表被删除；随后重跑 `npm test` 恢复为 5 条迁移，测试仍 21/21 通过。
 - CI：`.github/workflows/part13-tests.yml`，用 `postgres:16-alpine` 服务容器跑测试（见仓库根目录）。
-- 说明：测试中使用的用户密码（如 `sekret`）是与教材示例一致的一次性测试夹具，不是真实凭据；真实数据库密码与 `SECRET` 只存在于本地 `.env`（已忽略、不提交）。
+- 说明：测试用的用户密码由测试进程在运行时用 `crypto.randomUUID()` 随机生成，不写死在仓库中；真实数据库密码与 `SECRET` 只存在于本地 `.env`（已忽略、不提交）。
 
 ## 目录结构
 

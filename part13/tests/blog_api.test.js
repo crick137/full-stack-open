@@ -1,18 +1,20 @@
 const { test, before, after } = require('node:test')
+const { randomUUID } = require('node:crypto')
 const assert = require('node:assert/strict')
 const request = require('supertest')
 const app = require('../app')
 const { sequelize, connectToDatabase } = require('../util/db')
 const api = request(app)
+const TEST_PASSWORD = randomUUID() // generated per test run, never hardcoded
 let token, token2, userId, blogId, blog2Id, testBlogId, readingId
 const auth = (t) => ({ Authorization: `Bearer ${t}` })
 before(async () => {
   await connectToDatabase()
   await sequelize.query('TRUNCATE blogs, users, reading_lists, sessions RESTART IDENTITY CASCADE')
-  const user = await api.post('/api/users').send({ username: 'mluukkai@iki.fi', name: 'Matti Luukkainen', password: 'sekret' })
+  const user = await api.post('/api/users').send({ username: 'mluukkai@iki.fi', name: 'Matti Luukkainen', password: TEST_PASSWORD })
   assert.equal(user.status, 201)
   userId = user.body.id
-  const login = await api.post('/api/login').send({ username: 'mluukkai@iki.fi', password: 'sekret' })
+  const login = await api.post('/api/login').send({ username: 'mluukkai@iki.fi', password: TEST_PASSWORD })
   assert.equal(login.status, 200)
   token = login.body.token
   const b1 = await api.post('/api/blogs').set(auth(token)).send({ author: 'Edsger W. Dijkstra', title: 'Go To Statement Considered Harmful', url: 'https://example.com/go-to-statement', likes: 5, year: 1995 })
@@ -61,9 +63,9 @@ test('13.7: POST /api/blogs without a title fails with 400', async () => {
   await api.post('/api/blogs').set(auth(token)).send({ author: 'No Title', url: 'https://example.com/no-title' }).expect(400)
 })
 test('13.8: users can be created and listed, username can be changed', async () => {
-  const created = await api.post('/api/users').send({ username: 'jami@iki.fi', name: 'Jami Kousa', password: 'sekret' }).expect(201)
+  const created = await api.post('/api/users').send({ username: 'jami@iki.fi', name: 'Jami Kousa', password: TEST_PASSWORD }).expect(201)
   assert.equal(created.body.username, 'jami@iki.fi')
-  const login2 = await api.post('/api/login').send({ username: 'jami@iki.fi', password: 'sekret' }).expect(200)
+  const login2 = await api.post('/api/login').send({ username: 'jami@iki.fi', password: TEST_PASSWORD }).expect(200)
   token2 = login2.body.token
   const users = await api.get('/api/users').expect(200)
   assert.ok(users.body.length >= 2)
@@ -71,7 +73,7 @@ test('13.8: users can be created and listed, username can be changed', async () 
   assert.equal(changed.body.username, 'jami2@iki.fi')
 })
 test('13.9: a username that is not an email fails with the isEmail message', async () => {
-  const res = await api.post('/api/users').send({ username: 'not-an-email', name: 'Bad', password: 'sekret' }).expect(400)
+  const res = await api.post('/api/users').send({ username: 'not-an-email', name: 'Bad', password: TEST_PASSWORD }).expect(400)
   assert.ok(JSON.stringify(res.body).includes('Validation isEmail on username failed'))
 })
 test('13.10: login with a wrong password fails, creating a blog without a token fails', async () => {
@@ -128,12 +130,12 @@ test('13.4: the owner can delete their own blog', async () => {
   await api.get(`/api/blogs/${testBlogId}`).expect(404)
 })
 test('13.24: after logout the old token no longer works, a new login does', async () => {
-  const created = await api.post('/api/users').send({ username: 'logout@iki.fi', name: 'Logout User', password: 'sekret' }).expect(201)
-  const login = await api.post('/api/login').send({ username: 'logout@iki.fi', password: 'sekret' }).expect(200)
+  const created = await api.post('/api/users').send({ username: 'logout@iki.fi', name: 'Logout User', password: TEST_PASSWORD }).expect(201)
+  const login = await api.post('/api/login').send({ username: 'logout@iki.fi', password: TEST_PASSWORD }).expect(200)
   const oldToken = login.body.token
   await api.delete('/api/logout').set(auth(oldToken)).expect(204)
   await api.post('/api/blogs').set(auth(oldToken)).send({ title: 'Expired', url: 'https://example.com/expired' }).expect(401)
-  const loginAgain = await api.post('/api/login').send({ username: 'logout@iki.fi', password: 'sekret' }).expect(200)
+  const loginAgain = await api.post('/api/login').send({ username: 'logout@iki.fi', password: TEST_PASSWORD }).expect(200)
   await api.post('/api/blogs').set(auth(loginAgain.body.token)).send({ title: 'After relogin', url: 'https://example.com/relogin' }).expect(201)
   assert.ok(created.body.id)
 })
