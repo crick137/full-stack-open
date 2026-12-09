@@ -1,0 +1,4 @@
+nohup: ignoring input
+Migrations up to date { files: [] }
+connected to the database
+Server running on port 3001

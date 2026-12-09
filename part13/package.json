@@ -1,0 +1,27 @@
+{
+  "name": "part13-bloglist",
+  "version": "1.0.0",
+  "description": "Full Stack Open Part 13: blog list backend using PostgreSQL and Sequelize",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "node --test tests/blog_api.test.js",
+    "cli": "node cli.js",
+    "migration:down": "node util/rollback.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "sequelize": "^6.37.5",
+    "umzug": "^3.8.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  }
+}

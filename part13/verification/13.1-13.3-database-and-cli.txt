@@ -1,0 +1,28 @@
+Part 13 exercises 13.1-13.3: local database and CLI (verified 2026-12-09, Codespaces)
+
+13.1 - Local PostgreSQL container (no Fly.io, no card):
+  $ docker run -d --name part13-postgres -e POSTGRES_USER=postgres \
+      -e POSTGRES_PASSWORD="<random, from shell variable, never printed>" \
+      -e POSTGRES_DB=blogs -p 5432:5432 postgres:16-alpine
+  -> container id 00d3ee435cbb72aaae6a34863c19b8e499e45bc9086a6e0a64560e04c2a91a0c
+  $ docker ps
+  -> part13-postgres  postgres:16-alpine  Up 55 seconds  0.0.0.0:5432->5432/tcp
+  $ docker exec part13-postgres pg_isready -U postgres -d blogs
+  -> /run/postgresql:5432 - accepting connections
+  $ docker logs part13-postgres --tail 5
+  -> database system is ready to accept connections
+
+13.2 - SQL table creation (commands.sql, no Sequelize):
+  $ docker exec -i part13-postgres psql -U postgres -d blogs < commands.sql
+  -> CREATE TABLE
+  -> INSERT 0 2
+  $ docker exec part13-postgres psql -U postgres -d blogs -c 'SELECT id, author, title, likes FROM blogs ORDER BY id;'
+  ->  1 | Edsger W. Dijkstra | Go To Statement Considered Harmful | 5
+  ->  2 | Robert C. Martin   | Clean Code                         | 10
+  -> (2 rows)
+  (The table was then dropped so the Umzug migrations in 13.17 could create it.)
+
+13.3 - CLI (cli.js, pg directly, no Sequelize):
+  $ node cli.js
+  -> Edsger W. Dijkstra: 'Go To Statement Considered Harmful', 5 likes
+  -> Robert C. Martin: 'Clean Code', 10 likes

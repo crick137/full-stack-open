@@ -1,0 +1,17 @@
+Migration rollback check (verified 2026-12-09)
+
+Before rollback (after npm test):
+  migrations table: 5 rows (20261209_00..20261209_04)
+  tables: blogs, migrations, reading_lists, sessions, users
+
+  $ npm run migration:down
+  -> > part13-bloglist@1.0.0 migration:down
+  -> > node util/rollback.js
+  -> { executed: [ '20261209_04_add_sessions.js' ], durationSeconds: 0.021 }
+
+After rollback:
+  migrations table: 4 rows (20261209_00..20261209_03)
+  tables: blogs, migrations, reading_lists, users   (sessions dropped)
+
+Restore: re-ran `npm test`, which runs all migrations on start;
+  migrations table back to 5 rows, tests 21 pass, 0 fail.

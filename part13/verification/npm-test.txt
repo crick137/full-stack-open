@@ -1,0 +1,39 @@
+
+> part13-bloglist@1.0.0 test
+> node --test tests/blog_api.test.js
+
+Migrations up to date { files: [] }
+connected to the database
+✔ 13.4: GET /api/blogs returns all blogs as JSON (349.669495ms)
+✔ 13.13: search by title is case-insensitive (6.651115ms)
+✔ 13.14: search also matches the author (4.962092ms)
+✔ 13.15: blogs are ordered by likes descending (5.122642ms)
+✔ 13.16: GET /api/authors aggregates articles and likes (5.88228ms)
+✔ 13.4: POST /api/blogs creates a blog, likes defaults to 0 (7.263658ms)
+✔ 13.6: PUT /api/blogs/:id changes the number of likes (10.010485ms)
+notNull Violation: blog.title cannot be null
+✔ 13.7: POST /api/blogs without a title fails with 400 (9.219941ms)
+✔ 13.8: users can be created and listed, username can be changed (193.072469ms)
+Validation error: Validation isEmail on username failed
+✔ 13.9: a username that is not an email fails with the isEmail message (99.73486ms)
+✔ 13.10: login with a wrong password fails, creating a blog without a token fails (83.824531ms)
+✔ 13.11: only the creator may delete a blog (7.158935ms)
+✔ 13.12: blogs show their user and users show their blogs (7.02906ms)
+Validation error: year must be at least 1991
+Validation error: year must not be in the future
+✔ 13.18: a blog year outside 1991..current year fails with 400 (20.030147ms)
+✔ 13.17: migrations have been applied (1.820708ms)
+✔ 13.20: a blog can be added to the reading list and the user route shows it (12.328412ms)
+✔ 13.21: the reading list shows whether a blog has been read (4.477007ms)
+✔ 13.22: the owner can mark a reading list entry as read, others cannot (11.523599ms)
+✔ 13.23: the reading list can be filtered with ?read= (8.310612ms)
+✔ 13.4: the owner can delete their own blog (9.061542ms)
+✔ 13.24: after logout the old token no longer works, a new login does (299.173003ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1638.045228
