@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables and secrets (never commit these)
+.env
+.env.*
+!.env.example
+
+# Misc
+*.log
+.DS_Store
+*.tsbuildinfo

@@ -1,0 +1,23 @@
+# Local PostgreSQL for development (no card, no hosted service needed).
+# Start it with: docker compose up -d
+# Then run: npm run db:migrate
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: part14-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: bloglist
+    ports:
+      - "5432:5432"
+    volumes:
+      - part14-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bloglist"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  part14-db-data:
