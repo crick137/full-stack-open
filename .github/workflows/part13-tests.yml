@@ -1,0 +1,44 @@
+name: Part 13 tests
+on:
+  push:
+    paths:
+      - 'part13/**'
+      - '.github/workflows/part13-tests.yml'
+  pull_request:
+    paths:
+      - 'part13/**'
+      - '.github/workflows/part13-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test-password
+          POSTGRES_DB: blogs
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready -U postgres -d blogs
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: part13/package-lock.json
+      - name: Install dependencies
+        working-directory: part13
+        run: npm ci
+      - name: Run tests
+        working-directory: part13
+        env:
+          DATABASE_URL: postgres://postgres:test-password@localhost:5432/blogs
+          SECRET: test-secret
+          PORT: 3001
+        run: npm test

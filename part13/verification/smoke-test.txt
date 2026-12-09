@@ -1,0 +1,25 @@
+== register smoke user ==
+userId=4
+== login ==
+token received (hidden)
+== create blog ==
+blogId=7
+== list blogs ==
+[{"id":2,"author":"Robert C. Martin","title":"Clean Code","url":"https://example.com/clean-code","likes":10,"year":2008,"createdAt":"2026-12-09T06:07:32.349Z","updatedAt":"2026-12-09T06:07:32.349Z","user":{"id":1,"name":"Matti Luukkainen","username":"mluukkai@iki.fi"}},{"id":3,"author":"Robert C. Ma
+== search ==
+[{"id":7,"author":"Smoke Author","title":"Smoke Test Blog","url":"https://example.com/smoke","likes":3,"year":2024,"createdAt":"2026-12-09T06:08:25.790Z","updatedAt":"2026-12-09T06:08:25.790Z","user":{"id":4,"name":"Smoke User","username":"smoke@iki.fi"}}]
+== authors ==
+[{"author":"Robert C. Martin","articles":"2","likes":"17"},{"author":"Edsger W. Dijkstra","articles":"1","likes":"6"},{"author":"Smoke Author","articles":"1","likes":"3"},{"author":null,"articles":"2","likes":"0"}]
+== add to reading list ==
+readingListId=2
+== user with reading list ==
+{"id":4,"username":"smoke@iki.fi","name":"Smoke User","admin":false,"disabled":false,"createdAt":"2026-12-09T06:08:25.650Z","updatedAt":"2026-12-09T06:08:25.650Z","blogs":[{"id":7,"author":"Smoke Author","title":"Smoke Test Blog","url":"https://example.com/smoke","likes":3,"year":2024}],"readings":[{"id":7,"author":"Smoke Author","title":"Smoke Test Blog","url":"https://example.com/smoke","likes":3,"year":2024,"reading_list":{"id":2,"read":false}}]}
+== mark as read ==
+{"id":2,"userId":4,"blogId":7,"read":true,"createdAt":"2026-12-09T06:08:25.856Z","updatedAt":"2026-12-09T06:08:25.889Z"}
+HTTP 200
+== logout ==
+
+HTTP 204
+== old token must fail (expect 401) ==
+{"error":"session expired or logged out"}
+HTTP 401

@@ -1,0 +1,45 @@
+
+> part13-bloglist@1.0.0 test
+> node --test tests/blog_api.test.js
+
+{ event: 'migrating', name: '20261209_04_add_sessions.js' }
+{
+  event: 'migrated',
+  name: '20261209_04_add_sessions.js',
+  durationSeconds: 0.029
+}
+Migrations up to date { files: [ '20261209_04_add_sessions.js' ] }
+connected to the database
+✔ 13.4: GET /api/blogs returns all blogs as JSON (400.28464ms)
+✔ 13.13: search by title is case-insensitive (9.165838ms)
+✔ 13.14: search also matches the author (6.65394ms)
+✔ 13.15: blogs are ordered by likes descending (9.587173ms)
+✔ 13.16: GET /api/authors aggregates articles and likes (9.000172ms)
+✔ 13.4: POST /api/blogs creates a blog, likes defaults to 0 (10.64526ms)
+✔ 13.6: PUT /api/blogs/:id changes the number of likes (8.969242ms)
+notNull Violation: blog.title cannot be null
+✔ 13.7: POST /api/blogs without a title fails with 400 (11.014148ms)
+✔ 13.8: users can be created and listed, username can be changed (193.589452ms)
+Validation error: Validation isEmail on username failed
+✔ 13.9: a username that is not an email fails with the isEmail message (99.951046ms)
+✔ 13.10: login with a wrong password fails, creating a blog without a token fails (86.748428ms)
+✔ 13.11: only the creator may delete a blog (8.346539ms)
+✔ 13.12: blogs show their user and users show their blogs (6.202447ms)
+Validation error: year must be at least 1991
+Validation error: year must not be in the future
+✔ 13.18: a blog year outside 1991..current year fails with 400 (15.247462ms)
+✔ 13.17: migrations have been applied (2.042753ms)
+✔ 13.20: a blog can be added to the reading list and the user route shows it (12.374447ms)
+✔ 13.21: the reading list shows whether a blog has been read (5.146707ms)
+✔ 13.22: the owner can mark a reading list entry as read, others cannot (11.388667ms)
+✔ 13.23: the reading list can be filtered with ?read= (8.658572ms)
+✔ 13.4: the owner can delete their own blog (8.853415ms)
+✔ 13.24: after logout the old token no longer works, a new login does (271.746297ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1667.281932
