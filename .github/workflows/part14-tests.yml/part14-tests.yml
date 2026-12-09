@@ -1,0 +1,55 @@
+name: Part 14 tests
+
+# Same style as part13-tests.yml: Postgres service + Node 22, running
+# the Part 14 tests and a production build on every push / PR that
+# touches part14.
+
+on:
+  push:
+    paths:
+      - 'part14/**'
+      - '.github/workflows/part14-tests.yml'
+  pull_request:
+    paths:
+      - 'part14/**'
+      - '.github/workflows/part14-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: bloglist
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:password@localhost:5432/bloglist
+      AUTH_SECRET: test-secret-for-ci-only
+      NEXTAUTH_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: part14
+        run: npm install
+      - name: Apply database migration
+        working-directory: part14
+        run: npm run db:migrate
+      - name: Run tests
+        working-directory: part14
+        run: npm test
+      - name: Build the app
+        working-directory: part14
+        run: npm run build
