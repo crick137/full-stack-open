@@ -19,12 +19,6 @@ declare module 'next-auth' {
   }
 }
 
-declare module 'next-auth/jwt' {
-  interface JWT {
-    id?: string
-    username?: string
-  }
-}
 
 // Personal API tokens (exercises 18-19): a random token is generated for
 // the user, only its SHA-256 hash is stored in the database, and the raw
@@ -69,8 +63,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id ?? ''
-        session.user.username = token.username ?? ''
+        session.user.id = typeof token.id === 'string' ? token.id : ''
+        session.user.username = typeof token.username === 'string' ? token.username : ''
       }
       return session
     },

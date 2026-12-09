@@ -43,7 +43,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         working-directory: part14
-        run: npm install
+        run: npm ci
       - name: Apply database migration
         working-directory: part14
         run: npm run db:migrate

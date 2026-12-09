@@ -1,7 +1,7 @@
 'use server'
 
 import bcrypt from 'bcryptjs'
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, sql } from 'drizzle-orm'
 import { AuthError } from 'next-auth'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -152,8 +152,7 @@ export async function removeFromReadingList(formData: FormData) {
   const id = String(formData.get('id') ?? '')
   await db
     .delete(readingLists)
-    .where(eq(readingLists.id, id))
-    .returning()
+    .where(and(eq(readingLists.id, id), eq(readingLists.userId, user.id)))
   revalidatePath('/my-page')
 }
 
@@ -161,6 +160,6 @@ export async function setReadingListRead(formData: FormData) {
   const user = await requireUser()
   const id = String(formData.get('id') ?? '')
   const read = formData.get('read') === 'true'
-  await db.update(readingLists).set({ read }).where(eq(readingLists.id, id))
+  await db.update(readingLists).set({ read }).where(and(eq(readingLists.id, id), eq(readingLists.userId, user.id)))
   revalidatePath('/my-page')
 }
